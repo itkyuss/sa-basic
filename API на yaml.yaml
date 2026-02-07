@@ -1,0 +1,82 @@
+openapi: 3.0.0
+info:
+  title: API сервиса Lucky Insuranc
+  description: >-
+    Коллекция запросов API сервиса. Сервис предоставляет информацию об страховках для животных
+  version: 1.0.1
+  contact:
+    name: LuckyFilms API
+    url: https://lucky.com/info
+    email: LuckyFilms@lucky.com
+  termsOfService: https://lucky.com/terms
+  license:
+    name: license 1.0.1 Lucky
+    url: https://lucky.com/license
+servers:
+  - url: https://4453f729-1913-49be-9dcc-b7a316afa17f.mock.pstmn.io
+    description: Сервер предоставления информации об страховках для животных
+tags:
+  - name: Insurance Server API
+paths:
+  /insurance:
+    get:
+      tags:
+        - Insurance Server API
+      summary: Описание всех страховок для животных
+      description: Возвращает список всех видов страхования для домашних питомцев.
+      operationId: insuranceList
+      responses:
+        '200':
+          description: список страховок
+          # дальше заполните пропуски там, где это необходимо
+          content:
+            application/json:
+              schema:
+                properties:
+                  description:
+                    type: string
+                    description: Описание страховок для животных
+                    example: Помощь ветеринара 24/7. Онлайн консультации. Большой выбор ветклиник.
+                  insurances:
+                    type: array
+                    items:
+                          $ref: '#/components/schemas/response_200'
+        '400':
+          description: некорректный запрос
+        '404':
+          description: не найдено
+        '408':
+          description: истекло время ожидания
+        '503':
+          description: сервер недоступен
+components:
+  schemas:
+    response_200:
+      required:
+        - type
+        - details
+        - price
+        - currency
+        - period # в редакторе почему-то этот компонент не отображается внизу, но в исходном файле он есть, это видно, если его открыть в текстовом редакторе
+      type: string
+      properties:
+        type: 
+          type: string
+          description: Тип животного
+          example: кошка
+        details: 
+          type: string
+          description: Описание страховки
+          example: Круглосуточные консультации ветеринарного врача по телефону, в чате или видеосвязи. Включена ежегодная вакцинация от бешенства.
+        price:
+          type: number
+          description: Стоимость страховки
+          example: 50000
+        currency:
+          type: string
+          description: Валюта, в которой указана стоимость страховки
+          example: 'рублей'
+        period:
+          type: string
+          description: Период оплаты страховки
+          example: 'в год'
